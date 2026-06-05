@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Арт Цветы и Шары — свежие букеты и праздничные шары в Московском</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  :root{
+    --cream:#FBF7F2;
+    --cream-2:#F4ECE2;
+    --rose:#C2546A;
+    --rose-dark:#A8425A;
+    --rose-tint:#F6E7EA;
+    --sage:#7C8B6F;
+    --sage-tint:#EBEFE6;
+    --ink:#2B2622;
+    --ink-soft:#6A625B;
+    --line:#E9DfD3;
+    --white:#FFFFFF;
+    --shadow:0 18px 40px -24px rgba(43,38,34,.30);
+    --shadow-lift:0 28px 60px -28px rgba(194,84,106,.42);
+    --r-lg:26px;
+    --r-md:18px;
+    --r-pill:999px;
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;background:var(--cream);color:var(--ink);
+    font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.12;margin:0;color:var(--ink);}
+  p{margin:0;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+  section{padding:96px 0;}
+
+  /* ---------- buttons ---------- */
+  .btn{display:inline-flex;align-items:center;gap:10px;font-family:"Inter";font-weight:600;font-size:16px;
+    padding:15px 26px;border-radius:var(--r-pill);border:1.5px solid transparent;cursor:pointer;
+    transition:transform .25s ease, box-shadow .25s ease, background .2s ease, color .2s ease;white-space:nowrap;}
+  .btn svg{width:19px;height:19px;}
+  .btn-primary{background:var(--rose);color:#fff;box-shadow:0 12px 26px -14px rgba(194,84,106,.7);}
+  .btn-primary:hover{background:var(--rose-dark);transform:translateY(-3px);box-shadow:0 20px 34px -14px rgba(194,84,106,.75);}
+  .btn-outline{background:transparent;color:var(--ink);border-color:var(--line);}
+  .btn-outline:hover{border-color:var(--rose);color:var(--rose);transform:translateY(-3px);}
+  .btn-ghost-rose{background:var(--rose-tint);color:var(--rose-dark);}
+  .btn-ghost-rose:hover{background:#f1d9de;transform:translateY(-3px);}
+
+  /* ---------- header ---------- */
+  header{position:sticky;top:0;z-index:50;background:rgba(251,247,242,.82);backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(233,223,211,.7);}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:74px;}
+  .brand{display:flex;align-items:center;gap:11px;}
+  .brand-mark{width:38px;height:38px;border-radius:50%;background:var(--rose-tint);display:grid;place-items:center;color:var(--rose);}
+  .brand-mark svg{width:21px;height:21px;}
+  .brand-name{font-family:"Playfair Display";font-weight:600;font-size:20px;letter-spacing:.2px;}
+  .brand-name span{color:var(--rose);}
+  .nav-links{display:flex;align-items:center;gap:30px;}
+  .nav-links a{font-size:15px;font-weight:500;color:var(--ink-soft);transition:color .2s;}
+  .nav-links a:hover{color:var(--rose);}
+  .nav .btn{padding:11px 20px;font-size:15px;}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden;padding-top:70px;}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center;}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--sage-tint);color:var(--sage);
+    font-weight:600;font-size:13.5px;letter-spacing:.4px;text-transform:uppercase;padding:7px 15px;border-radius:var(--r-pill);}
+  .eyebrow svg{width:15px;height:15px;}
+  .hero h1{font-size:clamp(40px,5.4vw,64px);margin:22px 0 0;letter-spacing:-.5px;}
+  .hero h1 em{font-style:italic;color:var(--rose);}
+  .hero-sub{font-size:19px;color:var(--ink-soft);max-width:520px;margin:24px 0 36px;}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;}
+  .hero-media{position:relative;}
+  .ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;text-align:center;
+    background:linear-gradient(135deg,#F6E7EA 0%, #EBEFE6 100%);color:var(--sage);overflow:hidden;background-size:cover;background-position:center;}
+  .ph svg{width:42px;height:42px;opacity:.72;}
+  .ph span{font-size:14px;font-weight:500;color:#A89A8E;max-width:78%;}
+  .ph.filled span,.ph.filled svg{display:none;}
+  .hero-media .ph{width:100%;height:520px;border-radius:var(--r-lg);box-shadow:var(--shadow);}
+  .hero-badge{position:absolute;left:-26px;bottom:38px;background:var(--white);border-radius:var(--r-md);
+    padding:16px 20px;box-shadow:var(--shadow);display:flex;align-items:center;gap:13px;}
+  .hero-badge .ic{width:42px;height:42px;border-radius:50%;background:var(--rose-tint);color:var(--rose);display:grid;place-items:center;}
+  .hero-badge .ic svg{width:21px;height:21px;}
+  .hero-badge b{font-family:"Playfair Display";font-size:19px;display:block;}
+  .hero-badge small{color:var(--ink-soft);font-size:13.5px;}
+  .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;z-index:-1;}
+  .blob.a{width:340px;height:340px;background:#F3D7DD;top:-80px;right:-60px;}
+  .blob.b{width:300px;height:300px;background:#DCE6D2;bottom:-120px;left:-80px;}
+
+  /* ---------- section heading ---------- */
+  .sec-head{max-width:640px;}
+  .sec-head.center{margin:0 auto;text-align:center;}
+  .sec-kicker{font-weight:600;font-size:14px;letter-spacing:.5px;text-transform:uppercase;color:var(--rose);}
+  .sec-head h2{font-size:clamp(30px,4vw,46px);margin:14px 0 0;letter-spacing:-.4px;}
+  .sec-head p{color:var(--ink-soft);font-size:18px;margin-top:16px;}
+
+  /* ---------- about ---------- */
+  .about-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:60px;align-items:center;}
+  .about-media .ph{width:100%;height:460px;border-radius:24px;box-shadow:var(--shadow);}
+  .about-body h2{font-size:clamp(28px,3.6vw,42px);}
+  .about-body>p{color:var(--ink-soft);margin-top:20px;font-size:17.5px;}
+  .stats{display:flex;gap:18px;margin:32px 0;flex-wrap:wrap;}
+  .stat{flex:1;min-width:180px;background:var(--white);border:1px solid var(--line);border-radius:var(--r-md);padding:22px 24px;}
+  .stat b{font-family:"Playfair Display";font-size:34px;color:var(--rose);display:block;line-height:1;}
+  .stat span{color:var(--ink-soft);font-size:15px;display:block;margin-top:8px;}
+  .why{display:flex;flex-direction:column;gap:14px;}
+  .why-item{display:flex;align-items:center;gap:14px;font-weight:500;}
+  .why-item .ic{width:40px;height:40px;border-radius:12px;background:var(--sage-tint);color:var(--sage);display:grid;place-items:center;flex:none;}
+  .why-item .ic svg{width:20px;height:20px;}
+
+  /* ---------- offerings ---------- */
+  .offer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:54px;}
+  .offer-card{background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);padding:32px 28px;
+    transition:transform .3s ease, box-shadow .3s ease;}
+  .offer-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-lift);}
+  .offer-ic{width:58px;height:58px;border-radius:16px;background:var(--sage-tint);color:var(--sage);display:grid;place-items:center;margin-bottom:22px;}
+  .offer-ic svg{width:28px;height:28px;}
+  .offer-card h3{font-size:22px;margin-bottom:10px;}
+  .offer-card p{color:var(--ink-soft);font-size:15.5px;}
+
+  /* ---------- portfolio ---------- */
+  .work-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:54px;}
+  .work-card{border-radius:var(--r-lg);overflow:hidden;background:var(--white);box-shadow:var(--shadow);
+    transition:transform .3s ease, box-shadow .3s ease;}
+  .work-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-lift);}
+  .work-card .ph{width:100%;height:300px;}
+  .work-cap{padding:18px 20px;}
+  .work-cap b{font-family:"Playfair Display";font-size:18px;font-weight:600;}
+  .work-cap span{display:block;color:var(--ink-soft);font-size:14px;margin-top:3px;}
+  .work-cta{text-align:center;margin-top:46px;}
+
+  /* ---------- request form ---------- */
+  .request{background:linear-gradient(180deg,#F4ECE2 0%, #F1E5DA 100%);}
+  .request-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;}
+  .request-body h2{font-size:clamp(28px,3.6vw,44px);}
+  .request-body .sub{color:var(--rose-dark);font-weight:600;font-size:18px;margin-top:14px;}
+  .request-body>p{color:var(--ink-soft);margin-top:18px;font-size:17.5px;}
+  .perks{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:32px;}
+  .perk{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.6);border-radius:14px;padding:14px 16px;font-weight:500;font-size:15px;}
+  .perk .ic{width:36px;height:36px;border-radius:10px;background:var(--rose-tint);color:var(--rose);display:grid;place-items:center;flex:none;}
+  .perk .ic svg{width:18px;height:18px;}
+  .form-card{background:var(--white);border-radius:var(--r-lg);padding:36px;box-shadow:var(--shadow);}
+  .form-card label{display:block;font-weight:600;font-size:14px;margin:0 0 7px;}
+  .field{width:100%;font-family:"Inter";font-size:16px;color:var(--ink);background:var(--cream);
+    border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:18px;transition:border-color .2s, box-shadow .2s;}
+  .field:focus{outline:none;border-color:var(--rose);box-shadow:0 0 0 4px rgba(194,84,106,.12);}
+  textarea.field{resize:vertical;min-height:110px;}
+  .form-card .btn{width:100%;justify-content:center;font-size:17px;padding:16px;}
+  .form-note{text-align:center;color:var(--ink-soft);font-size:13.5px;margin-top:14px;}
+
+  /* ---------- map / find us ---------- */
+  .find-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;align-items:stretch;}
+  .map-card{display:block;background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;
+    transition:transform .3s ease, box-shadow .3s ease;}
+  .map-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lift);}
+  .map-top{height:230px;background:linear-gradient(135deg,#EBEFE6,#F6E7EA);position:relative;display:grid;place-items:center;}
+  .map-top .pin{width:64px;height:64px;border-radius:50%;background:var(--rose);color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(194,84,106,.6);}
+  .map-top .pin svg{width:30px;height:30px;}
+  .map-grid-lines{position:absolute;inset:0;background-image:linear-gradient(rgba(124,139,111,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(124,139,111,.14) 1px,transparent 1px);background-size:38px 38px;}
+  .map-info{padding:24px 26px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+  .map-info b{font-family:"Playfair Display";font-size:21px;}
+  .map-info span{color:var(--ink-soft);font-size:15px;display:block;margin-top:4px;}
+  .map-info .go{display:inline-flex;align-items:center;gap:7px;color:var(--rose);font-weight:600;white-space:nowrap;}
+  .contact-card{background:var(--ink);color:#fff;border-radius:var(--r-lg);padding:36px;display:flex;flex-direction:column;justify-content:center;gap:8px;}
+  .contact-card .lbl{color:#C9BFB4;font-size:14px;font-weight:500;}
+  .contact-card .phone{font-family:"Playfair Display";font-size:30px;font-weight:600;margin:2px 0 22px;}
+  .contact-card .btn{justify-content:center;}
+  .contact-card .hours{color:#C9BFB4;font-size:14px;margin-top:18px;display:flex;align-items:center;gap:8px;}
+  .contact-card .hours svg{width:16px;height:16px;}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--ink);color:#C9BFB4;padding:60px 0 34px;}
+  .foot-grid{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;flex-wrap:wrap;}
+  .foot-brand .brand-name{color:#fff;font-size:24px;}
+  .foot-brand p{margin-top:12px;max-width:300px;font-size:15px;}
+  .foot-contact{display:flex;flex-direction:column;gap:12px;}
+  .foot-contact a{display:inline-flex;align-items:center;gap:10px;color:#fff;font-weight:500;}
+  .foot-contact a .ic{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.08);display:grid;place-items:center;}
+  .foot-contact a .ic svg{width:17px;height:17px;}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:40px;padding-top:24px;font-size:13.5px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+
+  /* ---------- scroll reveal (slide-in only, no opacity hide) ---------- */
+  @media(prefers-reduced-motion:no-preference){
+    .reveal{animation:slideUp .7s cubic-bezier(.22,.61,.36,1) both;}
+    .reveal:nth-child(2){animation-delay:.09s;}
+    .reveal:nth-child(3){animation-delay:.18s;}
+    .reveal:nth-child(4){animation-delay:.27s;}
+  }
+  @keyframes slideUp{from{transform:translateY(20px);}to{transform:none;}}
+
+  /* ---------- responsive ---------- */
+  @media(max-width:980px){
+    .hero-grid,.about-grid,.request-grid,.find-grid{grid-template-columns:1fr;gap:40px;}
+    .offer-grid{grid-template-columns:repeat(2,1fr);}
+    .work-grid{grid-template-columns:repeat(2,1fr);}
+    .about-media{order:-1;}
+    .hero-media .ph{height:420px;}
+    .nav-links{display:none;}
+  }
+  @media(max-width:560px){
+    section{padding:68px 0;}
+    .offer-grid,.work-grid,.perks{grid-template-columns:1fr;}
+    .stats{flex-direction:column;}
+    .hero-badge{left:14px;}
+    .map-info{flex-direction:column;align-items:flex-start;}
+    .foot-bottom{flex-direction:column;}
+  }
+</style>
+
+
+<!-- HEADER -->
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <span class="brand-mark"><i data-lucide="flower-2"></i></span>
+      <span class="brand-name">Арт <span>Цветы и Шары</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#about">О магазине</a>
+      <a href="#offer">Что предлагаем</a>
+      <a href="#works">Наши работы</a>
+      <a href="#find">Контакты</a>
+    </nav>
+    <a class="btn btn-primary" href="https://wa.me/79257449801" target="_blank" rel="noopener">
+      <i data-lucide="message-circle"></i> WhatsApp
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- 1. HERO -->
+<section class="hero">
+  <div class="blob a"></div>
+  <div class="blob b"></div>
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <span class="eyebrow"><i data-lucide="sparkles"></i> Цветы и шары · г. Московский</span>
+      <h1>Свежие букеты <br>и <em>яркие праздники</em></h1>
+      <p class="hero-sub">«Арт Цветы и Шары» — цветы и воздушные шары на любой повод. Соберём, оформим, доставим. Напишите нам в WhatsApp — поможем выбрать.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://wa.me/79257449801" target="_blank" rel="noopener"><i data-lucide="message-circle"></i> Написать в WhatsApp</a>
+        <a class="btn btn-outline" href="#works"><i data-lucide="image"></i> Наши работы</a>
+      </div>
+    </div>
+    <div class="hero-media reveal">
+      <div class="ph filled" style="background-image:url('photos/hero-bouquet-sm.png')"></div>
+      <div class="hero-badge">
+        <span class="ic"><i data-lucide="truck"></i></span>
+        <div><b>15 минут</b><small>доставка по городу</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. ABOUT -->
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about-media reveal">
+      <div class="ph filled" style="background-image:url('photos/about-florist-sm.png')"></div>
+    </div>
+    <div class="about-body reveal">
+      <span class="sec-kicker">О магазине</span>
+      <h2 style="margin-top:14px;">Маленький магазин с большой любовью к цветам</h2>
+      <p>Мы — «Арт Цветы и Шары», небольшой магазин, где каждый букет собирается вручную и под настроение. Не штампуем одинаковые композиции — слушаем, для кого и по какому поводу, и подбираем то, что подойдёт именно вам. Свежие цветы, охапки шаров к празднику, оформление торжеств — большое или совсем простое «просто так». Напишите, что нужно, и мы поможем, даже если вы сами пока не определились.</p>
+      <div class="stats">
+        <div class="stat"><b>12 лет</b><span>дарим людям цветы</span></div>
+        <div class="stat"><b>15 минут</b><span>доставка по городу</span></div>
+      </div>
+      <div class="why">
+        <div class="why-item"><span class="ic"><i data-lucide="hand-heart"></i></span> Собираем вручную под ваш повод</div>
+        <div class="why-item"><span class="ic"><i data-lucide="sprout"></i></span> Свежие цветы, без залежавшихся букетов</div>
+        <div class="why-item"><span class="ic"><i data-lucide="messages-square"></i></span> Поможем выбрать, даже если не определились</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. OFFERINGS -->
+<section id="offer" style="background:var(--cream-2);">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="sec-kicker">Что мы предлагаем</span>
+      <h2>Цветы и шары на любой повод</h2>
+    </div>
+    <div class="offer-grid">
+      <div class="offer-card reveal"><div class="offer-ic"><i data-lucide="flower-2"></i></div><h3>Букеты на каждый день</h3><p>Свежие цветы поштучно и готовые букеты — от скромного до пышного.</p></div>
+      <div class="offer-card reveal"><div class="offer-ic"><i data-lucide="gift"></i></div><h3>Букеты к торжеству</h3><p>Свадьбы, дни рождения, юбилеи — соберём под повод и бюджет.</p></div>
+      <div class="offer-card reveal"><div class="offer-ic"><i data-lucide="party-popper"></i></div><h3>Воздушные шары</h3><p>Гелиевые шары, фонтаны и композиции — поднимут настроение любому празднику.</p></div>
+      <div class="offer-card reveal"><div class="offer-ic"><i data-lucide="sparkles"></i></div><h3>Оформление праздников</h3><p>Оформим зал, фотозону или арку шарами и цветами.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. PORTFOLIO -->
+<section id="works">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="sec-kicker">Наши работы</span>
+      <h2>Наши работы</h2>
+      <p>Букеты и оформление, которые мы собирали для таких же людей, как вы</p>
+    </div>
+    <div class="work-grid">
+      <div class="work-card reveal"><div class="ph filled" style="background-image:url('photos/work1-author-sm.png')"></div><div class="work-cap"><b>Авторский букет</b><span>сезонные цветы</span></div></div>
+      <div class="work-card reveal"><div class="ph filled" style="background-image:url('photos/work2-wedding-sm.png')"></div><div class="work-cap"><b>Свадебная композиция</b><span>под образ невесты</span></div></div>
+      <div class="work-card reveal"><div class="ph filled" style="background-image:url('photos/work3-balloons-sm.png')"></div><div class="work-cap"><b>Композиция из шаров</b><span>к дню рождения</span></div></div>
+      <div class="work-card reveal"><div class="ph filled" style="background-image:url('photos/work4-arch-sm.png')"></div><div class="work-cap"><b>Оформление фотозоны</b><span>цветы и шары</span></div></div>
+    </div>
+    <div class="work-cta reveal">
+      <a class="btn btn-primary" href="https://wa.me/79257449801" target="_blank" rel="noopener"><i data-lucide="heart"></i> Хочу такой же</a>
+    </div>
+  </div>
+</section>
+
+<!-- 5. REQUEST -->
+<section id="request" class="request">
+  <div class="wrap request-grid">
+    <div class="request-body reveal">
+      <span class="sec-kicker">Заявка</span>
+      <h2 style="margin-top:14px;">Закажите букет за пару минут</h2>
+      <p class="sub">Напишите нам — соберём и доставим за 15 минут по городу</p>
+      <p>Расскажите, для кого и по какому поводу нужен букет, а остальное мы возьмём на себя. Поможем выбрать, согласуем фото перед доставкой и привезём вовремя.</p>
+      <div class="perks">
+        <div class="perk"><span class="ic"><i data-lucide="flower"></i></span> Букет, собранный вручную</div>
+        <div class="perk"><span class="ic"><i data-lucide="camera"></i></span> Фото перед доставкой</div>
+        <div class="perk"><span class="ic"><i data-lucide="truck"></i></span> Доставка за 15 минут</div>
+        <div class="perk"><span class="ic"><i data-lucide="hand-heart"></i></span> Помощь с выбором</div>
+      </div>
+    </div>
+    <form class="form-card reveal" id="orderForm" novalidate>
+      <label for="name">Как вас зовут</label>
+      <input class="field" type="text" id="name" name="name" placeholder="Ваше имя" autocomplete="name">
+      <label for="phone">Телефон</label>
+      <input class="field" type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__" autocomplete="tel">
+      <label for="comment">Для кого и какой повод</label>
+      <textarea class="field" id="comment" name="comment" placeholder="Например: букет маме на юбилей, нежные тона, бюджет до 3000 ₽"></textarea>
+      <button class="btn btn-primary" type="submit"><i data-lucide="message-circle"></i> Отправить заявку</button>
+      <p class="form-note">Нажимая кнопку, вы откроете WhatsApp с готовым сообщением</p>
+    </form>
+  </div>
+</section>
+
+<!-- 6. FIND US -->
+<section id="find">
+  <div class="wrap">
+    <div class="sec-head reveal" style="margin-bottom:46px;">
+      <span class="sec-kicker">Контакты</span>
+      <h2>Нас легко найти</h2>
+    </div>
+    <div class="find-grid">
+      <a class="map-card reveal" href="https://yandex.com/maps/org/art_tsvety_i_shary/1364070419/" target="_blank" rel="noopener">
+        <div class="map-top"><div class="map-grid-lines"></div><div class="pin"><i data-lucide="map-pin"></i></div></div>
+        <div class="map-info">
+          <div><b>Арт Цветы и Шары</b><span>г. Московский · смотрите адрес, маршрут и отзывы на Яндекс.Картах</span></div>
+          <span class="go">Открыть карту <i data-lucide="arrow-up-right"></i></span>
+        </div>
+      </a>
+      <div class="contact-card reveal">
+        <span class="lbl">Позвоните или напишите</span>
+        <span class="phone">+7 (925) 744‑98‑01</span>
+        <a class="btn btn-primary" href="https://wa.me/79257449801" target="_blank" rel="noopener"><i data-lucide="message-circle"></i> Написать в WhatsApp</a>
+        <span class="hours"><i data-lucide="clock"></i> Поможем выбрать и доставим вовремя</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- 7. FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <span class="brand-name">Арт Цветы и Шары</span>
+        <p>Небольшой магазин цветов и воздушных шаров в Московском. Собираем вручную, доставляем за 15 минут.</p>
+      </div>
+      <div class="foot-contact">
+        <a href="https://wa.me/79257449801" target="_blank" rel="noopener"><span class="ic"><i data-lucide="message-circle"></i></span> WhatsApp · +7 (925) 744‑98‑01</a>
+        <a href="tel:+79257449801"><span class="ic"><i data-lucide="phone"></i></span> Позвонить · +7 (925) 744‑98‑01</a>
+        <a href="https://yandex.com/maps/org/art_tsvety_i_shary/1364070419/" target="_blank" rel="noopener"><span class="ic"><i data-lucide="map-pin"></i></span> Мы на Яндекс.Картах</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Арт Цветы и Шары</span>
+      <span>г. Московский, Россия</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // icons
+  function drawIcons(){ if(window.lucide) window.lucide.createIcons(); }
+  drawIcons();
+
+  // form -> WhatsApp with prefilled text
+  const PHONE = '79257449801';
+  document.getElementById('orderForm').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const comment = document.getElementById('comment').value.trim();
+    let lines = ['Здравствуйте! Хочу заказать букет в «Арт Цветы и Шары».'];
+    if(name) lines.push('Имя: ' + name);
+    if(phone) lines.push('Телефон: ' + phone);
+    if(comment) lines.push('Повод/пожелания: ' + comment);
+    const text = encodeURIComponent(lines.join('\n'));
+    window.open('https://wa.me/' + PHONE + '?text=' + text, '_blank', 'noopener');
+  });
+</script>
+</body>
+</html>
